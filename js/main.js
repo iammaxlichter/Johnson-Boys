@@ -1,4 +1,4 @@
-// Johnson Boys Power Washing — main.js
+// Johnson Boys Power Washing main.js
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,6 +20,15 @@ if (heroVideo){
   heroVideo.addEventListener('error', () => { heroVideo.style.display = 'none'; }, true);
   const src = heroVideo.querySelector('source');
   if (src) src.addEventListener('error', () => { heroVideo.style.display = 'none'; });
+}
+
+// ---- before/after barrel slider ----
+const ba = document.getElementById('baSlider');
+if (ba){
+  const range = ba.querySelector('input[type=range]');
+  range.addEventListener('input', () => {
+    ba.style.setProperty('--pos', range.value + '%');
+  });
 }
 
 // ---- scroll reveals ----
